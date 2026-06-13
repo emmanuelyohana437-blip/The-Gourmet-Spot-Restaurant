@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Gourmet Spot Restaurant- Menu</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #1f6964;
+        }
+
+        
+       .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 5%;
+            background: rgb(19, 36, 28);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            scroll-behavior: smooth;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo img {
+            width: 90px;
+            height: 60px;
+        }
+
+        .logo h2 {
+            color: #f5f5f5;
+            font-size: 26px;
+            font-family: Georgia, serif;
+            letter-spacing: 1px;
+        }
+
+        .links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .links a {
+            text-decoration: none;
+            color: #e0e0e0;
+            font-size: 16px;
+            font-weight: 500;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .links a:hover {
+            color: #ffb74d;
+        }
+
+        .links a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -5px;
+            width: 0%;
+            height: 2px;
+            background: #ffb74d;
+            transition: width 0.3s ease;
+        }
+
+        .links a:hover::after {
+            width: 100%;
+        }
+
+    
+        .back {
+            padding: 50px 20px;
+            text-align: center;
+        }
+
+        .our {
+            font-size: 70px;
+            margin-top: 0;
+            margin-bottom: 40px;
+            color: #000;
+        }
+
+        .menu-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+            margin-bottom: 40px;
+        }
+
+
+        .card-container {
+            width: 250px;
+            background: #111;
+            color: white;
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(255, 255, 255, 0.2);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card-container img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            border-radius: 6px;
+        }
+
+        .card-container h1 {
+            font-size: 1.5rem;
+            margin: 15px 0 10px 0;
+        }
+
+        .card-container p {
+            font-size: 0.9rem;
+            color: #ccc;
+            line-height: 1.4;
+            margin-bottom: 15px;
+            flex-grow: 1;
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .price {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #2bc51a;
+        }
+
+        .star {
+            color: gold;
+            font-size: 1rem;
+        }
+
+        input[type="submit"] {
+            border: 0;
+            border-radius: 7px;
+            width: 100px;
+            color: white;
+            font-weight: 500;
+            background-color: rgb(30, 86, 25);
+            height: 35px;
+            cursor: pointer;
+            transition: background 0.3s;
+            align-self: flex-end;
+        }
+
+        input[type="submit"]:hover {
+            background-color: rgb(40, 115, 33);
+        }
+
+        
+        footer {
+            background: #1e1e1e;
+            color: #fff;
+            padding: 40px 20px;
+        }
+
+        .footer-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: flex-start;
+            max-width: 1200px;
+            margin: auto;
+            text-align: center;
+        }
+
+        .footer-logo img {
+            width: 220px;
+            margin-bottom: 20px;
+            height: 200px;
+        }
+
+        .footer-links h3,
+        .footer-social h3 {
+            margin-bottom: 15px;
+            font-size: 18px;
+            color: #f0f0f0;
+        }
+
+        .footer-links ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .footer-links ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links ul li a {
+            color: #bbb;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .footer-links ul li a:hover {
+            color: #f78181;
+        }
+
+        .footer-social img {
+            width: 30px;
+            height: 30px;
+            margin-right: 10px;
+            transition: 0.3s;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 14px;
+            color: #888;
+            border-top: 1px solid #333;
+            padding-top: 15px;
+        }
+
+        @media (max-width: 768px) {
+            .nav {
+                flex-direction: column;
+                gap: 15px;
+                padding: 15px;
+            }
+
+            .hero-section h1 {
+                font-size: 36px;
+            }
+
+            .footer-container {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+     <div class="nav">
+        <div class="logo">
+            <img src="kol.png" alt="Logo">
+            <h2>The Gourmet Spot</h2>
+        </div>
+        <div class="links">
+            <a href="index.html">Home</a>
+            <a href="menu.html">Menu</a>
+            <a href="About us.html">About Us</a>
+            <a href="Contact.html">Contact</a>
+            <a href="Oniline Shopping.html">Oniline Shopping</a>
+        </div>
+    </div>
+   
+    <div class="back">
+        <h1 class="our">Our Menu</h1>
+
+        <div class="menu-row">
+            <div class="card-container">
+                <img src="local.jpg" alt="Local Dishes">
+                <h1>Local Dishes</h1>
+                <p>This is food They are beloved because they offer a "home-cooked" feel, are highly satisfying, and use natural, locally sourced ingredients.</p>
+                <div class="card-footer">
+                    <span class="price">Tsh. 17000</span>
+                    <div class="star">★ ★ ★ ★ ☆</div>
+                </div>
+                <input type="submit" value="Order">
+            </div>
+
+            <div class="card-container">
+                <img src="staterest.jpg" alt="Starters & Hot Beverages">
+                <h1>Starters & Hot Beverages</h1>
+                <p>Check out these amazing drinks available at our restaurant! Not only do they look good, but they also taste absolutely delicious.</p>
+                <div class="card-footer">
+                    <span class="price">Tsh. 17000</span>
+                    <div class="star">★ ★ ★ ★ ☆</div>
+                </div>
+                <input type="submit" value="Order">
+            </div>
+
+            <div class="card-container">
+                <img src="fast.jpg" alt="Fast Food / Snacks">
+                <h1>Fast Food / Snacks</h1>
+                <p>At our restaurant, we offer a wide variety of fast food and snacks, perfect for customers on the go who need a quick and delicious bite.</p>
+                <div class="card-footer">
+                    <span class="price">Tsh. 17000</span>
+                    <div class="star">★ ★ ★ ★ ☆</div>
+                </div>
+                <input type="submit" value="Order">
+            </div>
+
+            <div class="card-container">
+                <img src="vegatarian.jpg" alt="Vegetarian & Healthy Options">
+                <h1>Vegetarian & Healthy Options</h1>
+                <p>These are some of the excellent vegetarian options we offer here at our restaurant. They are of the highest quality and are very beneficial for your health.</p>
+                <div class="card-footer">
+                    <span class="price">Tsh. 17000</span>
+                    <div class="star">★ ★ ★ ★ ☆</div>
+                </div>
+                <input type="submit" value="Order">
+            </div>
+        </div>
+
+        <div class="menu-row">
+            <div class="card-container">
+                <img src="cold.jpg" alt="Cold Drinks">
+                <h1>Cold Drinks</h1>
+                <p>These are some types of cold drinks that will be available in our restaurant. They have delicious flavors and are very refreshing, especially during hot weather.</p>
+                <div class="card-footer">
+                    <span class="price">Tsh. 17000</span>
+                    <div class="star">★ ★ ★ ★ ☆</div>
+                </div>
+                <input type="submit" value="Order">
+            </div>
+
+            <div class="card-container">
+                <img src="hot.jpg" alt="Hot Drinks">
+                <h1>Hot Drinks</h1>
+                <p>These are hot drinks that are available in our restaurant. These drinks help the body during cold weather. Examples of hot drinks are coffee and tea.</p>
+                <div class="card-footer">
+                    <span class="price">Tsh. 17000</span>
+                    <div class="star">★ ★ ★ ★ ☆</div>
+                </div>
+                <input type="submit" value="Order">
+            </div>
+
+            <div class="card-container">
+                <img src="popular.jpg" alt="Popular Juice Drinks">
+                <h1>Popular Juice Drinks</h1>
+                <p>These are types of fruit drinks prepared in our restaurant. They are very healthy and beneficial to the body because they are made from natural ingredients.</p>
+                <div class="card-footer">
+                    <span class="price">Tsh. 17000</span>
+                    <div class="star">★ ★ ★ ★ ☆</div>
+                </div>
+                <input type="submit" value="Order">
+            </div>
+
+            <div class="card-container">
+                <img src="specal.jpg" alt="Mocktails and Special Drinks">
+                <h1>Mocktails and Special Drinks</h1>
+                <p>These drinks are non-alcoholic beverages prepared by mixing fruit juices, soda, syrup, aromatic herbs, and various natural ingredients.</p>
+                <div class="card-footer">
+                    <span class="price">Tsh. 17000</span>
+                    <div class="star">★ ★ ★ ★ ☆</div>
+                </div>
+                <input type="submit" value="Order">
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-logo">
+                <img src="kol.png" alt="Logo">
+            </div>
+
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="menu.html">Menu</a></li>
+                    <li><a href="about us.html">About Us</a></li>
+                    <li><a href="Contact.html">Contact</a></li>
+                    <li><a href="Oniline Shopping.html">Oniline Shopping</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-social">
+                <h3>Follow Us</h3>
+                <div class="png">
+                    <img src="you tube.png" alt="YouTube">
+                    <img src="whatsaap.png" alt="WhatsApp">
+                    <img src="facebook.png" alt="Facebook">
+                    <img src="instagram.png" alt="Instagram">
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            &copy; 2026 Your Website. All rights reserved.
+        </div>
+    </footer>
+
+</body>
+</html>

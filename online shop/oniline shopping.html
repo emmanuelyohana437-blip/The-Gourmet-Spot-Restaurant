@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Gourmet Spot Restaurant - Online</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            background-color: #2a231b;
+            color: white;
+            min-height: 100vh;
+        }
+
+    
+          .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 13px 5%;
+            background: rgb(19, 36, 28);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            scroll-behavior: smooth;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo img {
+            width: 90px;
+            height: 60px;
+        }
+
+        .logo h2 {
+            color: #f5f5f5;
+            font-size: 26px;
+            font-family: Georgia, serif;
+            letter-spacing: 1px;
+        }
+
+        .links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .links a {
+            text-decoration: none;
+            color: #e0e0e0;
+            font-size: 16px;
+            font-weight: 500;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .links a:hover {
+            color: #ffb74d;
+        }
+
+        .links a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -5px;
+            width: 0%;
+            height: 2px;
+            background: #ffb74d;
+            transition: width 0.3s ease;
+        }
+
+        .links a:hover::after {
+            width: 100%;
+        }
+
+        
+        .header {
+            text-align: center;
+            font-size: 34px;
+            margin: 40px 0;
+        }
+        
+        .shopping-container {
+            display: flex;
+            max-width: 1200px;
+            margin: 0 auto 60px auto;
+            background-color: #111020;
+            border-radius: 15px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+        }
+
+    
+        .image-banner {
+            flex: 1;
+            min-width: 300px;
+            
+        }
+
+        .image-banner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.3s ease, filter 0.3s ease;
+            border-radius: 15px;
+
+        }
+ 
+      .image-banner:hover img {
+        transform: scale(1.01);
+        filter: brightness(75%);
+       }
+
+        
+        .checkout-details {
+            flex: 1.1;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+    
+        .cart-box, .checkout-box {
+            background: rgb(31, 39, 35);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .cart-box h2, .checkout-box h3 {
+            font-family: Georgia, serif;
+            color: #ffb74d;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #444;
+            padding-bottom: 10px;
+        }
+
+        .cart-items {
+            padding: 10px 0;
+            color: #cbd5e1;
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 2px dashed #ffb74d;
+        }
+
+    
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+            color: #cbd5e1;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px;
+            border-radius: 6px;
+            border: 1px solid #444;
+            background: #060513;
+            color: white;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: #ffb74d;
+        }
+
+        .order-btn {
+            width: 100%;
+            background: #ffb74d;
+            color: rgb(19, 36, 28);
+            border: none;
+            padding: 14px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .order-btn:hover {
+            background: #ffa726;
+            transform: translateY(-2px);
+        }
+
+        
+        @media (max-width: 768px) {
+            .shopping-container {
+                flex-direction: column;
+                margin: 15px;
+            }
+            .image-banner {
+                height: 300px;
+            }
+            .checkout-details {
+                padding: 20px;
+            }
+        }
+
+
+
+
+          footer {
+            background: #1e1e1e;
+            color: #fff;
+            padding: 40px 20px;
+        }
+
+        .footer-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: flex-start;
+            max-width: 1200px;
+            margin: auto;
+            text-align: center;
+        }
+
+        .footer-logo img {
+            width: 220px;
+            margin-bottom: 20px;
+            height: 200px;
+        }
+
+        .footer-links h3,
+        .footer-social h3 {
+            margin-bottom: 15px;
+            font-size: 18px;
+            color: #f0f0f0;
+        }
+
+        .footer-links ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .footer-links ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links ul li a {
+            color: #bbb;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .footer-links ul li a:hover {
+            color: #f78181;
+        }
+
+        .footer-social img {
+            width: 30px;
+            height: 30px;
+            margin-right: 10px;
+            transition: 0.3s;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 14px;
+            color: #888;
+            border-top: 1px solid #333;
+            padding-top: 15px;
+        }
+
+        @media (max-width: 768px) {
+            .nav {
+                flex-direction: column;
+                gap: 15px;
+                padding: 15px;
+            }
+
+            .hero-section h1 {
+                font-size: 36px;
+            }
+
+            .footer-container {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="nav">
+        <div class="logo">
+            <img src="kol.png" alt="Logo">
+            <h2>The Gourmet Spot</h2>
+        </div>
+        <div class="links">
+            <a href="index.html">Home</a>
+            <a href="menu.html">Menu</a>
+            <a href="About us.html">About Us</a>
+            <a href="Contact.html">Contact</a>
+            <a href="Oniline Shopping.html">Online Shopping</a>
+        </div>
+    </div>
+
+    <div class="header">
+        <h1>Our Online Shopping</h1>
+    </div>
+
+    <main class="shopping-container">
+        <div class="image-banner">
+            <img src="9999.jpg" alt="Restaurant Interior">
+        </div>
+
+        <div class="checkout-details">
+            <div class="cart-box">
+                <h2>Your Basket</h2>
+                <div class="cart-items">
+                    <p>Your Basket is empty</p>
+                </div>
+                <div class="cart-total">
+                    <span>Total</span>
+                    <span id="cart-total-price">Tsh 0</span>
+                </div>
+            </div>
+
+            <form class="checkout-box" action="#" method="POST">
+                <h3>Delivery Details</h3>
+                
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" placeholder="Ur Name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="text" placeholder="+225..." required>
+                </div>
+
+                <div class="form-group">
+                    <label>Delivery Address</label>
+                    <input type="text" placeholder="Street" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Payment Method</label>
+                    <select id="payMethod">
+                        <option value="Cash on Delivery">Cash on Delivery</option>
+                        <option value="Mobile Money (M-Pesa/AirtelMoney)">Mobile Money</option>
+                    </select>
+                </div>
+                
+                <button type="submit" class="order-btn">Place Order</button>
+            </form>
+        </div>
+    </main>
+
+
+
+    
+    <footer>
+        <div class="footer-container">
+            <div class="footer-logo">
+                <img src="kol.png" alt="Logo">
+            </div>
+
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="menu.html">Menu</a></li>
+                    <li><a href="about us.html">About Us</a></li>
+                    <li><a href="Contact.html">Contact</a></li>
+                    <li><a href="Oniline Shopping.html">Oniline Shopping</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-social">
+                <h3>Follow Us</h3>
+                <div class="png">
+                    <img src="you tube.png" alt="YouTube">
+                    <img src="whatsaap.png" alt="WhatsApp">
+                    <img src="facebook.png" alt="Facebook">
+                    <img src="instagram.png" alt="Instagram">
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            &copy; 2026 The Gourmet Spot. All rights reserved.
+        </div>
+    </footer>
+</body>
+</html>

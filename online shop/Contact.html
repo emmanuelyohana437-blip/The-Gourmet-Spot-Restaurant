@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Gourmet Spot Restaurant-Contact</title>
+</head>
+<style>
+
+  body {
+            margin: 0;    
+        }
+
+  body {
+            background: #f5f5f5 url('bak.jpg') no-repeat center center fixed;
+            background-size: cover;
+            min-height: 100vh;
+            color: #333;
+            
+        }
+
+  .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 5%;
+            background: rgb(19, 36, 28);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            scroll-behavior: smooth;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo img {
+            width: 90px;
+            height: 60px;
+        }
+
+        .logo h2 {
+            color: #f5f5f5;
+            font-size: 26px;
+            font-family: Georgia, serif;
+            letter-spacing: 1px;
+        }
+
+        .links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .links a {
+            text-decoration: none;
+            color: #e0e0e0;
+            font-size: 16px;
+            font-weight: 500;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .links a:hover {
+            color: #ffb74d;
+        }
+
+        .links a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -5px;
+            width: 0%;
+            height: 2px;
+            background: #ffb74d;
+            transition: width 0.3s ease;
+        }
+
+        .links a:hover::after {
+            width: 100%;
+        }
+
+
+.color{
+   background-image: url("x.jpg");
+   background-repeat: no-repeat;
+   background-size: cover;
+   padding: 30px;
+}
+    .head{
+        text-align: center;
+        font-size: 50px;
+        color: rgb(99, 177, 228);
+    }
+     .form-container{
+        max-width: 1000px;
+        padding: 20px;
+        background: #31252592;
+        border-radius: 15px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        display: inline-flex;
+        gap: 150px;
+        background-color: #111020;
+        color: white;
+    }
+
+    .hr{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    h2{
+        font-size: 40px;
+        margin-top: 15px;
+    }
+
+    input{
+        width: 350px;
+        padding: 10px;
+        margin: 10px 0;
+        border: 1px solid #2f2c2c;
+        border-radius: 10px;
+        background-color: #191820ed;
+        color: aliceblue;
+    }
+
+    label{
+        font-size: 10px;
+        color: #f7eded;
+    }
+
+   .ic img{
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    margin-bottom: 10px;
+    margin-top: 20px;
+   }
+
+   .con img{
+    width: 50px;
+    height: 50px;
+    margin-top: 140px;
+    
+   
+   }
+
+   button{
+    padding: 10px 20px;
+    background: #443fa8;
+    color: white;
+    border: none;
+    border-radius: 10px;
+   display: inline-flex;
+ width: 130px;
+   }
+
+  .left{
+    width: 50%;
+    margin-left: 29px;
+  }
+
+  .right{
+    width: 50%;
+  }
+
+  
+  .nom{
+    display: flex;
+    gap: 5px;
+  } 
+
+  .nom span{
+    background: rgb(128, 108, 13);
+    border-radius: 50%;
+    width: 15px;
+    height: 15px;
+  }
+
+  .check{
+    display: inline-flex;
+    max-width: 20px;
+    width: 35px;
+    height: 35px;   
+  }
+
+
+
+  body {
+        margin: 0;
+      
+    }
+
+    
+     footer {
+            background: #1e1e1e;
+            color: #fff;
+            padding: 40px 20px;
+        }
+
+        .footer-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: flex-start;
+            max-width: 1200px;
+            margin: auto;
+            text-align: center;
+        }
+
+        .footer-logo img {
+            width: 220px;
+            margin-bottom: 20px;
+            height: 200px;
+        }
+
+        .footer-links h3,
+        .footer-social h3 {
+            margin-bottom: 15px;
+            font-size: 18px;
+            color: #f0f0f0;
+        }
+
+        .footer-links ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .footer-links ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links ul li a {
+            color: #bbb;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .footer-links ul li a:hover {
+            color: #f78181;
+        }
+
+        .footer-social img {
+            width: 30px;
+            height: 30px;
+            margin-right: 10px;
+            transition: 0.3s;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 14px;
+            color: #888;
+            border-top: 1px solid #333;
+            padding-top: 15px;
+        }
+
+        @media (max-width: 768px) {
+            .nav {
+                flex-direction: column;
+                gap: 15px;
+                padding: 15px;
+            }
+
+            .hero-section h1 {
+                font-size: 36px;
+            }
+
+            .footer-container {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+  .png  img {
+        width: 30px;
+        margin-right: 10px;
+        height: 30px;
+    }
+</style>
+<body>
+
+   <div class="nav">
+        <div class="logo">
+            <img src="kol.png" alt="Logo">
+            <h2>The Gourmet Spot</h2>
+        </div>
+        <div class="links">
+            <a href="index.html">Home</a>
+            <a href="menu.html">Menu</a>
+            <a href="About us.html">About Us</a>
+            <a href="Contact.html">Contact</a>
+            <a href="Oniline Shopping.html">Oniline Shopping</a>
+        </div>
+    </div>
+
+
+    <div class="color">
+                        <h1 class="head">Contact Us</h1>
+                         <div class="hr">
+                         <form class="form-container">
+
+                         <div class="left">
+<div class="nom">
+    <span></span>
+    <span></span>
+    <span></span>
+</div>
+                          <h2>Meet With Emmanuel</h2> 
+                          <p>
+                            Let us show you how Cypulse can transform the way you govern and share your sensitive data.
+                          </p>
+
+                          <div class="ic">
+                          <img src="IMG_20251022_221859.jpg" alt="Emmanuel"> 
+                         </div>
+                          Emmanuel Buguhi <br> Sales Manager <br>
+                           
+                      <div class="con">
+                          <img src="mo.png" alt="">
+                          </div>
+                      </div>
+                      
+                      <div class="right">
+                        <LAbel>FULL NAME</LAbel> <br>
+                        <INput type="text" placeholder=" Your full name" required> <br>
+
+                        <label>EMAIL</label> <br>
+                        <input type="text" placeholder="Your email" required> <br>
+
+                        <label>PHONE</label> <br>
+                        <input type="text" placeholder="Your phone number" required> <br>
+
+                        <label>ORDER</label> <br>
+                        <input type="text" placeholder="Your oder" required> <br>
+
+                        <label>LOCATION</label> <br>
+                        <input type="text" placeholder="Your location" required> <br>
+
+                        
+                        <div class="check">
+                        <input type="checkbox"required> 
+                       </div>
+
+                        I agree that my pelsomal data wili be processed in accordance with the privacy policy 
+
+                        <button>Send Messager </button>
+                    </form>
+                    </div>
+</div>
+</div>
+
+
+
+
+
+ <footer>
+        <div class="footer-container">
+
+
+            <div class="footer-logo">
+                <img src="kol.png" alt="Logo">
+            </div>
+
+
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="menu.html">Menu</a></li>
+                    <li><a href="about us.html">About Us</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li><a href="Oniline Shopping.html">Oniline Shopping</a></li>
+
+                </ul>
+            </div>
+
+
+            <div class="footer-social">
+                <h3>Follow Us</h3>
+                <div class="png">
+                <img src="you tube.png" alt="">
+                <img src="whatsaap.png" alt="">
+                <img src="facebook.png" alt="">
+                <img src="instagram.png" alt="">
+</div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            &copy; 2026 Your Website. All rights reserved.
+        </div>
+    </footer>
+</body>
+</html>
